@@ -9,11 +9,11 @@ services:
       MYSQL_USER: dev
       MYSQL_PASSWORD: dev
     ports:
-      - "3306:3306"
+      - "3311:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-udev", "-pdev"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-udev", "-pdev" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -25,7 +25,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./www:/var/www/html
+      - ./app:/var/www/html
     depends_on:
       db:
         condition: service_healthy
